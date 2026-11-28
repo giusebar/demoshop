@@ -1,0 +1,25 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DemoShop - Checkout</title><link rel="stylesheet" href="style.css"><script src="tag.js"></script></head>
+<body><header></header><main>
+<h2>Checkout</h2>
+<form id="f">
+<input id="email" placeholder="Email"><input id="name" placeholder="Nome e cognome"><input id="addr" placeholder="Indirizzo"><input id="cap" placeholder="CAP">
+<!-- PROBLEMA 6: campo telefono obbligatorio senza spiegazione -> abbandono sul campo (form analysis) -->
+<input id="phone" placeholder="Telefono (obbligatorio)">
+<input id="coupon" placeholder="Codice sconto">
+<button type="button" id="apply">Applica</button>
+<p id="msg" class="err"></p>
+<button type="submit" id="pay">Paga ora</button>
+</form>
+</main>
+<script>
+// PROBLEMA 7: errore JS applicando un coupon (TypeError) -> Error Analysis
+document.getElementById('apply').onclick=()=>{
+  const c=document.getElementById('coupon').value;
+  const rules=undefined; console.log(rules.codes[c]);
+};
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+  if(!document.getElementById('phone').value){document.getElementById('msg').textContent='Telefono richiesto';return}
+  const t=cartTotal(),id='ORD'+Date.now();
+  try{localStorage.setItem('lastOrder',JSON.stringify({id,revenue:(t.sub+t.ship).toFixed(2),sent:false}))}catch(e){}
+  window.cart=[];saveCart();location.href='thanks.html?order='+id};
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DemoShop - Carrello</title><link rel="stylesheet" href="style.css"><script src="tag.js"></script></head>
+<body><header></header><main>
+<h2>Carrello</h2><div id="items"></div><p id="tot"></p>
+<!-- PROBLEMA 5: costi di spedizione (7,90€) svelati solo qui, al passo successivo -> abbandono carrello -->
+<p class="err" id="ship"></p>
+<a class="btn" id="go" href="checkout.html">Vai al checkout</a>
+</main>
+<script>
+const s=window.cart.reduce((a,x)=>a+x.p,0);
+document.getElementById('items').innerHTML=window.cart.map(x=>`<p>${x.n} - €${x.p}</p>`).join('')||'<p>Vuoto</p>';
+document.getElementById('tot').textContent='Subtotale: €'+s;
+if(s){document.getElementById('ship').textContent=s>=120?'Spedizione gratuita':'+ Spedizione €7,90 (gratis sopra €120)'}
+</script></body></html>
