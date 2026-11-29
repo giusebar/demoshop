@@ -2,7 +2,7 @@
    Nel tuo snippet trovi un indirizzo tipo  t.contentsquare.net/uxa/abc123def.js
    Copia SOLO l'ID (abc123def) qui sotto. Se il tuo snippet ha un formato diverso,
    incollalo intero nel <head> di ogni pagina HTML e lascia l'ID com'è.          */
-var CS_TAG_ID = 'YOUR_TAG_ID';
+var CS_TAG_ID = '36bba82862cdc';
 
 window._uxa = window._uxa || [];
 var path = location.pathname.split('/').pop() || 'index.html';
