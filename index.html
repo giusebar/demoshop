@@ -2,6 +2,10 @@
 <body><header></header><main>
 <!-- PROBLEMA 1: banner che sembra cliccabile ma non porta da nessuna parte (click su elemento non cliccabile) -->
 <div class="banner" id="promo">-30% sui saldi invernali! Scopri ora →</div>
+<div id="onair" style="display:flex;gap:16px;align-items:center;border:2px solid #c00;border-radius:8px;padding:14px;margin:16px 0">
+ <div style="background:#c00;color:#fff;padding:4px 8px;border-radius:4px;font-weight:bold">● IN ONDA ORA</div>
+ <div style="flex:1"><b>Offerta del giorno: Trail X</b> €109 → <b>€79</b> · termina tra <span id="cd">--</span></div>
+ <a class="btn" id="onair-cta" href="product.html?id=3&src=onair">Acquista ora</a></div>
 <h2>In evidenza</h2>
 <div class="grid" id="featured"></div>
 <div class="spacer"></div>
@@ -11,4 +15,5 @@
 const P=[{id:1,n:"Runner Pro",p:89},{id:2,n:"City Sneaker",p:69},{id:3,n:"Trail X",p:109},{id:4,n:"Classic Low",p:59}];
 document.getElementById('featured').innerHTML=P.map(x=>`<div class="card"><img alt="${x.n}"><h4>${x.n}</h4><p>€${x.p}</p><a class="btn" href="product.html?id=${x.id}">Vedi</a></div>`).join('');
 if(window.AB==='B'){const b=document.getElementById('promo');b.onclick=()=>location.href='category.html?promo=winter';b.textContent='-30% sui saldi invernali! Vai alle offerte →'}
+(function(){let t=6*3600-Math.floor(Math.random()*3600);setInterval(()=>{t--;document.getElementById('cd').textContent=Math.floor(t/3600)+'h '+Math.floor(t%3600/60)+'m '+(t%60)+'s'},1000)})();
 </script></body></html>
